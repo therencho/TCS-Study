@@ -20,8 +20,17 @@ export default function MaterialsPage() {
           Past and sample papers as PDFs. Open them in the browser or download them to work offline.
         </p>
         <p className="max-w-2xl rounded-lg border border-line bg-warn-soft px-3 py-2 text-sm">
-          The past papers are unofficial English translations of the German originals. If something looks off,
-          the German exam is what counts.
+          The past papers are unofficial English translations of the German originals, made by students for
+          students. If something looks off, please{" "}
+          <a
+            href="https://github.com/therencho/TCS-Study/issues"
+            target="_blank"
+            rel="noopener"
+            className="font-medium text-accent underline underline-offset-4"
+          >
+            let me know
+          </a>
+          .
         </p>
       </header>
 
