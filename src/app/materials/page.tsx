@@ -19,6 +19,10 @@ export default function MaterialsPage() {
         <p className="max-w-2xl text-[0.95rem] leading-relaxed text-muted">
           Past and sample papers as PDFs. Open them in the browser or download them to work offline.
         </p>
+        <p className="max-w-2xl rounded-lg border border-line bg-warn-soft px-3 py-2 text-sm">
+          The past papers are unofficial English translations of the German originals. If something looks off,
+          the German exam is what counts.
+        </p>
       </header>
 
       {groups.length === 0 ? (

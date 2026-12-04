@@ -15,7 +15,7 @@
   kind: past-paper
   term: WiSe 2025/26 · Prof. Martens
   file: materials/ti1-exam-2026-03.pdf
-  note: Unofficial English translation of the German original. 7 exercises, 90 points, 180 minutes.
+  note: 7 exercises, 90 points, 180 minutes.
 
 - id: exam-2024
   title: Exam 2024
@@ -63,18 +63,18 @@
   term: SoSe 2013
   file: materials/ti1-exam-2013.pdf
 
+- id: exam-2012
+  title: Exam 2012
+  kind: past-paper
+  term: "2012"
+  file: materials/ti1-exam-2012.pdf
+
 - id: exam-2011
   title: Exam 2011
   kind: past-paper
   term: SoSe 2011 · Prof. Knauer
   file: materials/ti1-exam-2011.pdf
   note: Typeset by a student after the exam, so small errors are possible. 60 minutes.
-
-- id: exam-2010
-  title: Exam 2010
-  kind: past-paper
-  term: "2010"
-  file: materials/ti1-exam-2010.pdf
 
 # ---------- Sample papers ----------
 - id: sample-exam-1
