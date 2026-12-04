@@ -2,11 +2,11 @@
  * Content pipeline: content/**.yaml -> schema validation -> checker self-test -> src/generated/content.json
  * Exits with code 1 on any error, so a broken item never deploys.
  */
-import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { Item, Module, type Content } from "../src/lib/items";
+import { Item, Material, Module, type Content, type MaterialEntry } from "../src/lib/items";
 import { validate } from "../src/lib/check";
 
 const ROOT = process.cwd();
@@ -37,7 +37,7 @@ const seen = new Map<string, string>();
 
 for (const file of walk(CONTENT)) {
   const rel = relative(ROOT, file);
-  if (rel.endsWith("modules.yaml")) continue;
+  if (rel.endsWith("modules.yaml") || rel.endsWith("materials.yaml")) continue;
   let doc: unknown;
   try {
     doc = parse(readFileSync(file, "utf8"));
@@ -63,15 +63,45 @@ for (const file of walk(CONTENT)) {
   });
 }
 
+/* ---------- materials (past and sample papers) ---------- */
+const materials: MaterialEntry[] = [];
+const materialsFile = join(CONTENT, "materials.yaml");
+if (existsSync(materialsFile)) {
+  const raw = parse(readFileSync(materialsFile, "utf8")) ?? [];
+  const res = z.array(Material).safeParse(raw);
+  if (!res.success) fail("content/materials.yaml", "\n" + z.prettifyError(res.error));
+  else {
+    const ids = new Set<string>();
+    for (const m of res.data) {
+      if (ids.has(m.id)) fail("content/materials.yaml", `duplicate id ${m.id}`);
+      ids.add(m.id);
+      const sizeOf = (f: string) => {
+        const p = join(ROOT, "public", f);
+        if (!existsSync(p)) {
+          fail("content/materials.yaml", `${m.id}: file public/${f} does not exist`);
+          return 0;
+        }
+        return statSync(p).size;
+      };
+      materials.push({
+        ...m,
+        size: sizeOf(m.file),
+        ...(m.solutions ? { solutionsSize: sizeOf(m.solutions) } : {}),
+      });
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`\n✗ Content check failed with ${errors.length} error(s):\n`);
   for (const e of errors) console.error("  - " + e);
   process.exit(1);
 }
 
-const content: Content = { modules, items, builtAt: new Date().toISOString() };
+const content: Content = { modules, items, materials, builtAt: new Date().toISOString() };
 mkdirSync(join(ROOT, "src", "generated"), { recursive: true });
 writeFileSync(OUT, JSON.stringify(content, null, 1));
 
 const per = modules.map((m) => `${m.code}: ${items.filter((i) => i.module === m.id).length}`).join(" · ");
 console.log(`✓ ${items.length} items in ${modules.length} modules passed all checks (${per})`);
+console.log(`✓ ${materials.length} material(s) found`);

@@ -110,7 +110,27 @@ export const Module = z.object({
 });
 export type Module = z.infer<typeof Module>;
 
-export type Content = { modules: Module[]; items: Item[]; builtAt: string };
+export const MATERIAL_KINDS = ["past-paper", "sample-paper", "other"] as const;
+
+export const Material = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, "id: lowercase letters, digits and dashes"),
+  title: z.string(),
+  kind: z.enum(MATERIAL_KINDS),
+  /** e.g. "SoSe 2024" or "WiSe 2025/26" */
+  term: z.string().optional(),
+  /** Path under public/, e.g. materials/2024-sose-exam.pdf */
+  file: z.string().regex(/^materials\/[A-Za-z0-9._-]+\.pdf$/, "file must be materials/<name>.pdf"),
+  /** Optional second PDF with solutions */
+  solutions: z
+    .string()
+    .regex(/^materials\/[A-Za-z0-9._-]+\.pdf$/, "solutions must be materials/<name>.pdf")
+    .optional(),
+  note: z.string().optional(),
+});
+export type Material = z.infer<typeof Material>;
+export type MaterialEntry = Material & { size: number; solutionsSize?: number };
+
+export type Content = { modules: Module[]; items: Item[]; materials: MaterialEntry[]; builtAt: string };
 
 export const BLOCK_LABEL: Record<BlockType, string> = {
   cloze: "Fill the blanks",

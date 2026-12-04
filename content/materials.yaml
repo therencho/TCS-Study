@@ -1,0 +1,11 @@
+# Past and sample papers on the Materials page.
+# Put the PDF in public/materials/ and add an entry here. The build fails if a file is missing.
+#
+# - id: sose-2024-exam            # lowercase, digits, dashes; stays the same forever
+#   title: Exam, summer semester 2024
+#   kind: past-paper              # past-paper | sample-paper | other
+#   term: SoSe 2024
+#   file: materials/sose-2024-exam.pdf
+#   solutions: materials/sose-2024-solutions.pdf   # optional
+#   note: Questions only.          # optional, one line
+[]

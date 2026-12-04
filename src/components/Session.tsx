@@ -74,7 +74,7 @@ export function Session({ mode }: { mode: SessionMode }) {
     return answers.filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true)));
   }, [answers]);
 
-  if (!queue) return <p className="py-16 text-center text-muted">Loading…</p>;
+  if (!queue) return <p className="mx-auto max-w-3xl py-16 text-center text-muted">Loading…</p>;
 
   if (queue.length === 0)
     return (
@@ -92,7 +92,7 @@ export function Session({ mode }: { mode: SessionMode }) {
   if (pos >= queue.length) {
     const right = firstTries.filter((a) => a.correct).length;
     return (
-      <div className="space-y-6 py-8 text-center">
+      <div className="mx-auto max-w-3xl space-y-6 py-8 text-center">
         <div className="font-serif text-5xl">
           {right}
           <span className="text-muted">/{firstTries.length}</span>
@@ -118,7 +118,7 @@ export function Session({ mode }: { mode: SessionMode }) {
   const box = progress[current!.id]?.box;
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-3xl space-y-4">
       <div className="flex items-center gap-3">
         <Link href="/" aria-label="Close session" className="grid h-9 w-9 place-items-center rounded-md text-xl text-muted">
           ×

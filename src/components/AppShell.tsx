@@ -78,7 +78,7 @@ export function AppShell() {
     <div
       role="dialog"
       aria-label="Install TCS Study"
-      className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 mx-auto max-w-xl px-4 md:right-6 md:bottom-6 md:left-auto md:w-96 md:px-0"
     >
       <div className="flex items-start gap-3 rounded-2xl border border-line bg-card p-4 shadow-lg">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -89,7 +89,11 @@ export function AppShell() {
             <p className="text-muted">Add it to your home screen: it opens like an app and works offline.</p>
           ) : (
             <p className="text-muted">
-              Tap <span aria-label="Share">Share</span> <span aria-hidden>⎋</span> in Safari, then{" "}
+              Tap <span className="font-medium text-ink">Share</span>{" "}
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="inline align-[-2px]">
+                <path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" />
+              </svg>{" "}
+              in Safari, then{" "}
               <span className="font-medium text-ink">Add to Home Screen</span>. This also keeps your progress safe on iPhone.
             </p>
           )}

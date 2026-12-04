@@ -11,6 +11,7 @@ import { AccountButton } from "@/components/auth/AccountButton";
 import { SyncManager } from "@/components/auth/SyncManager";
 import { SyncDot } from "@/components/auth/SyncBadge";
 import { AppShell } from "@/components/AppShell";
+import { BottomNav, BottomNavSpacer, TopNav } from "@/components/Nav";
 
 
 export const metadata: Metadata = {
@@ -32,19 +33,20 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const auth = authEnabledClient();
   const page = (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4">
-      <header className="flex items-center justify-between gap-3 pt-[max(1rem,env(safe-area-inset-top))] pb-4">
-        <Link href="/" className="flex items-center gap-2 font-serif text-lg font-semibold tracking-tight">
-          TCS Study
-          {auth && <SyncDot />}
-        </Link>
-        <nav className="flex items-center gap-4 text-sm text-muted">
-          <Link href="/practice/mistakes">Mistakes</Link>
-          <Link href="/data">Your data</Link>
-          {auth && <AccountButton />}
-        </nav>
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-10 border-b border-line/70 bg-paper/90 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 md:px-8">
+          <Link href="/" className="flex items-center gap-2 font-serif text-lg font-semibold tracking-tight">
+            TCS Study
+            {auth && <SyncDot />}
+          </Link>
+          <TopNav />
+          <div className="flex min-w-8 items-center justify-end">{auth && <AccountButton />}</div>
+        </div>
       </header>
-      <main className="flex-1 pb-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-8 md:px-8 md:pt-8">{children}</main>
+      <BottomNavSpacer />
+      <BottomNav />
       {auth && <SyncManager />}
       <AppShell />
     </div>

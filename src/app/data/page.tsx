@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Your data" };
 
 export default function DataPage() {
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="font-serif text-2xl">Your data</h1>
         <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">
