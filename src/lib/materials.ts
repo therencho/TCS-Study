@@ -6,7 +6,7 @@ export const materials: MaterialEntry[] = content.materials ?? [];
 export const MATERIAL_GROUPS: { kind: MaterialEntry["kind"]; title: string; blurb: string }[] = [
   { kind: "past-paper", title: "Past papers", blurb: "Previous exams. Try one under exam conditions: 180 minutes, no notes." },
   { kind: "sample-paper", title: "Sample papers", blurb: "Practice exams in the same format." },
-  { kind: "other", title: "Other material", blurb: "" },
+  { kind: "other", title: "Miscellaneous", blurb: "Other useful material, such as notes on the oral exam." },
 ];
 
 export function formatSize(bytes: number): string {

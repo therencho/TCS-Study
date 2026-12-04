@@ -1,11 +1,96 @@
-# Past and sample papers on the Materials page.
+# Past and sample papers on the Materials page, shown in this order within each section.
 # Put the PDF in public/materials/ and add an entry here. The build fails if a file is missing.
 #
 # - id: sose-2024-exam            # lowercase, digits, dashes; stays the same forever
 #   title: Exam, summer semester 2024
-#   kind: past-paper              # past-paper | sample-paper | other
+#   kind: past-paper              # past-paper | sample-paper | other  (other = "Miscellaneous")
 #   term: SoSe 2024
 #   file: materials/sose-2024-exam.pdf
 #   solutions: materials/sose-2024-solutions.pdf   # optional
 #   note: Questions only.          # optional, one line
-[]
+
+# ---------- Past papers (newest first) ----------
+- id: exam-2026-03
+  title: Exam, 12 March 2026
+  kind: past-paper
+  term: WiSe 2025/26 · Prof. Martens
+  file: materials/ti1-exam-2026-03.pdf
+  note: Unofficial English translation of the German original. 7 exercises, 90 points, 180 minutes.
+
+- id: exam-2024
+  title: Exam 2024
+  kind: past-paper
+  term: SoSe 2024 · Prof. Martens
+  file: materials/ti1-exam-2024.pdf
+
+- id: exam-2022
+  title: Exam 2022
+  kind: past-paper
+  term: SoSe 2022 · Prof. Martens
+  file: materials/ti1-exam-2022.pdf
+
+- id: exam-2021
+  title: Exam 2021
+  kind: past-paper
+  term: 2021 · Prof. Martens
+  file: materials/ti1-exam-2021.pdf
+  note: 180 minutes.
+
+- id: exam-2020
+  title: Exam 2020
+  kind: past-paper
+  term: 2020 · Prof. Martens
+  file: materials/ti1-exam-2020.pdf
+  note: 180 minutes.
+
+- id: exam-2018
+  title: Exam 2018
+  kind: past-paper
+  term: 2018 · Prof. Martens
+  file: materials/ti1-exam-2018.pdf
+  note: 62 points, 180 minutes.
+
+- id: exam-2016
+  title: Exam 2016
+  kind: past-paper
+  term: 2016 · Prof. Martens
+  file: materials/ti1-exam-2016.pdf
+  note: 70 points.
+
+- id: exam-2013
+  title: Exam 2013
+  kind: past-paper
+  term: SoSe 2013
+  file: materials/ti1-exam-2013.pdf
+
+- id: exam-2011
+  title: Exam 2011
+  kind: past-paper
+  term: SoSe 2011 · Prof. Knauer
+  file: materials/ti1-exam-2011.pdf
+  note: Typeset by a student after the exam, so small errors are possible. 60 minutes.
+
+- id: exam-2010
+  title: Exam 2010
+  kind: past-paper
+  term: "2010"
+  file: materials/ti1-exam-2010.pdf
+
+# ---------- Sample papers ----------
+- id: sample-exam-1
+  title: Sample Exam 1
+  kind: sample-paper
+  file: materials/ti1-sample-exam-1.pdf
+  note: Unofficial practice exam in the format of March 2026. 7 exercises, 90 points, 180 minutes.
+
+- id: sample-exam-2
+  title: Sample Exam 2
+  kind: sample-paper
+  file: materials/ti1-sample-exam-2.pdf
+  note: Unofficial practice exam in the format of March 2026. 7 exercises, 90 points, 180 minutes.
+
+- id: sample-exam-3
+  title: Sample Exam 3
+  kind: sample-paper
+  file: materials/ti1-sample-exam-3.pdf
+  note: Unofficial practice exam in the format of March 2026. 7 exercises, 90 points, 180 minutes.
