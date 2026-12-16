@@ -71,7 +71,8 @@ straight to the maintainer, and fixes appear with the next update.
 - Without an account, your progress never leaves your device.
 - With an account, your progress and your first answer to each exercise are stored so they can sync. The
   answers are only looked at as totals per exercise, to find exercises that are unclear or unusually hard.
-- No ads, no tracking, no analytics.
+- No ads, no cookies for tracking. The site only counts page visits (which pages are opened, from which
+  country and type of device) with Vercel Web Analytics, without names or accounts.
 
 ## Questions
 
